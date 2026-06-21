@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMate - Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#b4c5ff",
+                      "primary-fixed": "#dbe1ff",
+                      "on-secondary-fixed-variant": "#005321",
+                      "surface-dim": "#d8dadc",
+                      "on-surface": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#4ae176",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed": "#ffdbca",
+                      "surface-variant": "#e0e3e5",
+                      "surface-bright": "#f7f9fb",
+                      "surface": "#f7f9fb",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#783200",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#2563eb",
+                      "tertiary-container": "#b54e00",
+                      "inverse-surface": "#2d3133",
+                      "surface-container-high": "#e6e8ea",
+                      "primary": "#004ac6",
+                      "on-primary-container": "#eeefff",
+                      "tertiary": "#8e3c00",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#0053db",
+                      "on-primary-fixed": "#00174b",
+                      "tertiary-fixed-dim": "#ffb690",
+                      "on-tertiary-fixed": "#341100",
+                      "surface-container-low": "#f2f4f6",
+                      "on-background": "#191c1e",
+                      "outline": "#737686",
+                      "on-secondary-fixed": "#002109",
+                      "surface-container": "#eceef0",
+                      "secondary-fixed": "#6bff8f",
+                      "background": "#f7f9fb",
+                      "on-secondary-container": "#007432",
+                      "surface-container-highest": "#e0e3e5",
+                      "outline-variant": "#c3c6d7",
+                      "on-tertiary-container": "#ffece5",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "secondary-container": "#6bff8f",
+                      "secondary": "#006e2f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "xs": "4px",
+                      "gutter": "16px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "container-margin": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "title-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { opacity: 0.3; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9fb;
+            overflow: hidden;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col items-center justify-between min-h-screen p-gutter overflow-hidden">
+<!-- Top Center Branding -->
+<header class="pt-xl animate-in fade-in slide-in-from-top duration-1000">
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+</header>
+<!-- Main Visual Content -->
+<main class="flex flex-col items-center text-center max-w-sm w-full gap-lg">
+<!-- Hero Graphic Container -->
+<div class="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
+<!-- Decorative Background Rings -->
+<div class="absolute inset-0 rounded-full bg-primary/5 animate-pulse-ring"></div>
+<div class="absolute inset-0 rounded-full bg-primary/10 animate-pulse-ring" style="animation-delay: 1s;"></div>
+<!-- High Quality Athletic Graphic -->
+<div class="relative z-10 w-full h-full rounded-full overflow-hidden bg-surface shadow-lg border-4 border-white">
+<img alt="Athletic focus" class="w-full h-full object-cover" data-alt="A high-end cinematic close-up of a professional athlete tying their sneakers in a minimalist, sun-drenched gym studio. The lighting is bright and high-key, reflecting a clean light-mode aesthetic with soft shadows and pristine white walls. The color palette is dominated by royal blues and crisp whites, evoking a sense of discipline and premium fitness reliability. The overall mood is focused, energetic, and highly professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfzzSTtUNK04EosYGUvvj4qa--Y8FdanYwXd_zaiTWtqmWwJToF4Maqei7sWqan5YyVZHVbhKcqqXyNS7Bx6KIREeP95kIiq44u_OXBHzRijGNM45leJ64SDIImfihMuSw8s7kB50ockAmr7-xnGW41EWbY_ZC7RkuayIrz9aIn8R9IXOC6Y111KiauPEJlpLzx7wthyQUs0fpRUtVqOcSC3Ug12CzYyzoWLT5jOWJBt_h4XmrsEuEK8noj7DTwlrhO696OjolHw"/>
+</div>
+</div>
+<!-- Typography Cluster -->
+<div class="space-y-sm animate-in fade-in slide-in-from-bottom duration-1000 delay-300">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">
+                GymMate
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[200px] mx-auto">
+                Train Smarter. Track Better.
+            </p>
+</div>
+</main>
+<!-- Bottom Loading State -->
+<footer class="pb-xl w-full flex flex-col items-center gap-md animate-in fade-in duration-700 delay-1000">
+<div class="relative w-12 h-12">
+<!-- Loading Indicator -->
+<div class="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
+<div class="absolute inset-0 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+</div>
+<span class="font-label-md text-label-md text-outline tracking-widest uppercase">
+            Initializing Session
+        </span>
+</footer>
+<!-- Micro-interaction for Splash Transition Simulation -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animation for the "initializing" text to simulate progress
+            const textEl = document.querySelector('footer span');
+            const statuses = ["Initializing Session", "Syncing Workouts", "Optimizing Performance", "Welcome Back"];
+            let i = 0;
+            
+            const interval = setInterval(() => {
+                if(i < statuses.length - 1) {
+                    i++;
+                    textEl.textContent = statuses[i];
+                } else {
+                    clearInterval(interval);
+                }
+            }, 1200);
+        });
+    </script>
+</body></html>

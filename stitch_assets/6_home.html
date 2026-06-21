@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>GymMate - Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "surface-dim": "#d8dadc",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#4ae176",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "tertiary-container": "#b54e00",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#004ac6",
+                        "on-primary-container": "#eeefff",
+                        "tertiary": "#8e3c00",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-container-low": "#f2f4f6",
+                        "on-background": "#191c1e",
+                        "outline": "#737686",
+                        "on-secondary-fixed": "#002109",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#6bff8f",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#007432",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-container": "#ffece5",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary-container": "#6bff8f",
+                        "secondary": "#006e2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container bg-surface-container-high cursor-pointer active:opacity-70 transition-colors">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional close-up headshot of a fit, smiling man in athletic apparel, set against a bright, minimalist gym background. The lighting is crisp and natural, highlighting a high-performance lifestyle. The overall mood is energetic and disciplined, aligning with a premium corporate fitness management aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXS9UJUDYWHl67v6g6tQ6by-zLiaNUo6CmaZ6bxtX7C-nAXfuzcLGmOtCENohoN-vzI7b5yEVCqRkxugu2BdZiH2X5ibjsU5pldZuR7YUt69Z1TZxDCZEZ9sosMI6CqAFEG-FFh5dBHh5_190630H1E7DZnBi9fFDc4R7CXIeY2NAI2S7VduQ49x8MWxf9Y7CnTJPPYGhOPsmaXZQvAo-KPQM0pn78WLnOjIWOYLMt4qyDqAYTIY8GBd45esCLQwXR4wNSYQh3LQ"/>
+</div>
+<div>
+<p class="font-body-md text-on-surface-variant leading-none mb-1">Good Morning,</p>
+<h1 class="font-title-lg text-title-lg text-primary">John</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-gutter space-y-6">
+<!-- Membership Card -->
+<section class="mt-4">
+<div class="bg-primary text-on-primary rounded-[20px] p-lg shadow-lg relative overflow-hidden">
+<!-- Decorative element -->
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary-container opacity-20 rounded-full"></div>
+<div class="flex justify-between items-start relative z-10">
+<div class="space-y-4">
+<div>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-md">Gold Member</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mt-2">Active Plan</h2>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] uppercase opacity-70">Start Date</p>
+<p class="font-body-md text-body-md font-semibold">Jan 12, 2024</p>
+</div>
+<div>
+<p class="text-[10px] uppercase opacity-70">Expiry Date</p>
+<p class="font-body-md text-body-md font-semibold">Dec 12, 2024</p>
+</div>
+</div>
+</div>
+<!-- Progress Ring -->
+<div class="flex flex-col items-center gap-2">
+<div class="relative flex items-center justify-center">
+<svg class="w-20 h-20">
+<circle class="text-primary-container" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary progress-ring__circle" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-dasharray="213.6" stroke-dashoffset="60" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute font-title-lg text-title-lg text-on-primary">24</span>
+</div>
+<p class="font-label-md text-label-md text-center opacity-80">Days<br/>Remaining</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4">Quick Actions</h3>
+<div class="bento-grid">
+<!-- Action 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col items-center justify-center text-center gap-3 active:scale-95 transition-transform">
+<div class="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[28px]">inventory_2</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">View Packages</span>
+</div>
+<!-- Action 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col items-center justify-center text-center gap-3 active:scale-95 transition-transform">
+<div class="w-12 h-12 bg-secondary-fixed-dim rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant text-[28px]">fitness_center</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Book Trainer</span>
+</div>
+<!-- Action 3 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col items-center justify-center text-center gap-3 active:scale-95 transition-transform">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[28px]">calendar_month</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">My Schedule</span>
+</div>
+<!-- Action 4 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col items-center justify-center text-center gap-3 active:scale-95 transition-transform">
+<div class="w-12 h-12 bg-error-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[28px]">monitoring</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Progress Tracking</span>
+</div>
+</div>
+</section>
+<!-- Statistics Section -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">Statistics</h3>
+<button class="font-label-md text-label-md text-primary">View Report</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 -mx-gutter px-gutter">
+<!-- Weight -->
+<div class="min-w-[140px] bg-white p-4 rounded-xl shadow-sm border border-outline-variant flex-shrink-0">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Current Weight</p>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">82</span>
+<span class="font-body-md text-body-md text-on-surface-variant">kg</span>
+</div>
+<div class="mt-2 flex items-center text-secondary gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+<span class="text-[12px] font-bold">-1.2kg</span>
+</div>
+</div>
+<!-- Sessions -->
+<div class="min-w-[140px] bg-white p-4 rounded-xl shadow-sm border border-outline-variant flex-shrink-0">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Sessions</p>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">12</span>
+</div>
+<div class="mt-2 flex items-center text-on-surface-variant gap-1">
+<span class="text-[12px]">This month</span>
+</div>
+</div>
+<!-- Attendance -->
+<div class="min-w-[140px] bg-white p-4 rounded-xl shadow-sm border border-outline-variant flex-shrink-0">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Attendance</p>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">92</span>
+<span class="font-body-md text-body-md text-on-surface-variant">%</span>
+</div>
+<div class="mt-2 flex items-center text-secondary gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="text-[12px] font-bold">+5%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Promotional Banner -->
+<section class="pb-4">
+<div class="relative w-full h-40 rounded-[20px] overflow-hidden group active:scale-[0.98] transition-transform cursor-pointer">
+<img alt="Summer Fitness Challenge" class="absolute inset-0 w-full h-full object-cover" data-alt="A high-energy cinematic shot of a modern gym filled with athletes engaged in high-intensity training. Sunlight beams through large industrial windows, creating dynamic shadows. The aesthetic is professional, gritty yet clean, with high-performance equipment. The color palette features deep blues and vibrant orange accents, evoking a sense of motivation and summer energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6UviOPzycubfaNTci5rlgwaQF0bXDOETOrKN--UWJZ1qNkzw_SzXDJ_7FmP-3rkcaJIYe3qsRaP3au0_JI-ghb0hTYVCDB6bD0yIjBX80sSIPrbyqzBFZws7FiLRA1_QSPrEu3r8aKkEaYmWW20461rZo16sA6-EJQBfDb1oooQkqyYRS3Wka4cZEklmKGNpghofxaptqmCKTt-JzoJNZJr7Op5JAw_QlQ3361s-_P5fQB5oV8yhJL5B-fcg3pJdhczDlHQHYSg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-on-background/80 to-transparent flex flex-col justify-center p-lg">
+<p class="text-secondary-fixed font-label-md text-label-md uppercase tracking-wider mb-2">Exclusive Offer</p>
+<h4 class="text-white font-headline-lg-mobile text-headline-lg-mobile mb-4 max-w-[200px]">Summer Fitness Challenge</h4>
+<button class="w-fit px-6 py-2 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:brightness-110 transition-all shadow-md">
+                        Join Now
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-xs bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Schedule -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<!-- Progress -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple scroll observer for TopAppBar transparency or shadow effects
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Initialize progress ring animation
+        function setProgress(percent) {
+            const circle = document.querySelector('.progress-ring__circle');
+            const radius = circle.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+            
+            circle.style.strokeDasharray = `${circumference} ${circumference}`;
+            const offset = circumference - (percent / 100 * circumference);
+            circle.style.strokeDashoffset = offset;
+        }
+        
+        // Setting to roughly 70% to match "24 days remaining" context (assuming a 30-day month or cycle)
+        setProgress(70);
+    </script>
+</body></html>

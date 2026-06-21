@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMate - My Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "surface-dim": "#d8dadc",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#4ae176",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "tertiary-container": "#b54e00",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#004ac6",
+                        "on-primary-container": "#eeefff",
+                        "tertiary": "#8e3c00",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-container-low": "#f2f4f6",
+                        "on-background": "#191c1e",
+                        "outline": "#737686",
+                        "on-secondary-fixed": "#002109",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#6bff8f",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#007432",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-container": "#ffece5",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary-container": "#6bff8f",
+                        "secondary": "#006e2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-on-background shadow-sm border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:opacity-70">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Close-up professional portrait of a fitness enthusiast with athletic features, set against a blurred gym background. The lighting is soft and cinematic, highlighting a determined and friendly expression. The aesthetic is modern and high-performance, consistent with a premium fitness management application's visual language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeO3JAocsD7kaDVujeyxvcAfN8rTptqvUzPSkKhyRZU5_GExqa1GW4RcTRwjdJWbIQjOf1_U1v6MTprVycWhkdO8FZ0g4VjNZqlsrcicvvIOGwtHLZ5VukmKL9mkRAKSQentvJJpLFlG3p4tGA0YuC5aY5yAL53j92CecgxQkDVY9sJeGkH6uDg_vx9POe0LBrD9RbWyLxjyRCjdo35tjZcRyEuQpvVJW1Y1gA_dj2YmR-peX4F2thNJBWaI_h4Fb2sKe1aaKg5w"/>
+</div>
+<h1 class="font-title-lg text-title-lg text-primary dark:text-inverse-primary">My Schedule</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-surface-variant p-2 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:opacity-70 rounded-full">notifications</button>
+</div>
+</header>
+<main class="pt-20 px-gutter max-w-4xl mx-auto">
+<!-- Monthly Calendar View -->
+<section class="mt-4 bg-surface-container-lowest dark:bg-inverse-surface rounded-xl p-lg shadow-[0px_4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-title-lg text-title-lg text-on-surface">October 2024</h2>
+<div class="flex gap-2">
+<button class="material-symbols-outlined p-1 rounded-full hover:bg-surface-container-high text-on-surface-variant">chevron_left</button>
+<button class="material-symbols-outlined p-1 rounded-full hover:bg-surface-container-high text-on-surface-variant">chevron_right</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-y-4 text-center">
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">S</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">M</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">T</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">W</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">T</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">F</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">S</span>
+<!-- Calendar Days Sample -->
+<div class="flex flex-col items-center">
+<span class="w-8 h-8 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant">29</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="w-8 h-8 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant">30</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="w-8 h-8 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant">1</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="w-8 h-8 flex items-center justify-center rounded-full font-body-md text-body-md bg-primary text-on-primary font-bold">2</span>
+<div class="w-1.5 h-1.5 bg-primary rounded-full mt-1"></div>
+</div>
+<div class="flex flex-col items-center">
+<span class="w-8 h-8 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant">3</span>
+<div class="w-1.5 h-1.5 bg-primary rounded-full mt-1"></div>
+</div>
+<div class="flex flex-col items-center">
+<span class="w-8 h-8 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant">4</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="w-8 h-8 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant">5</span>
+</div>
+</div>
+</section>
+<!-- Upcoming Sessions -->
+<section class="mt-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-lg text-title-lg text-on-surface">Upcoming Sessions</h3>
+<button class="text-primary font-label-md text-label-md uppercase tracking-wider">See All</button>
+</div>
+<div class="space-y-md">
+<!-- Session Card 1 -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-primary-fixed">
+<img alt="Trainer" class="w-full h-full object-cover" data-alt="High-quality portrait of a professional athletic trainer in a modern gym setting. The lighting is bright and energetic, with cool tones. The trainer is smiling confidently, wearing premium workout gear. The image follows a clean, professional aesthetic suitable for a high-end fitness scheduling application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8Mug3eZDe-sjJHOtR1rsI0NvfK3hOAoE4cCTCRt7UZwAPEFyeNnDhQ-qrRtVoWXF_ZtVWD5CP8cje51tD4-mtibdGgFAWK3QG0jXqoFwOgS5cgx0labkDWdc0jIAqHBlAx0NnGVFawM6Cr6TzcWdP8HFdsTN76sT6mCPOzG_LUge0X1_iue2eYu6yFpPibPubp8QmaoMzKIxQgDtnL3TFh9tb5sEA160m4FBdyODkBU5p6B_fc0PqOHdrQSVOqcaHfPF3bW153A"/>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface">Trainer Alex Rivera</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Strength &amp; Conditioning</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-full">Upcoming</span>
+</div>
+<div class="flex items-center gap-xl bg-surface-container-low p-sm rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<span class="font-body-md text-body-md text-on-surface">Oct 2, 2024</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+<span class="font-body-md text-body-md text-on-surface">10:00 AM - 11:00 AM</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-3 border border-primary text-primary font-label-md text-label-md rounded-lg active:scale-95 transition-all">Reschedule</button>
+<button class="flex-1 py-3 bg-primary text-on-primary font-label-md text-label-md rounded-lg active:scale-95 transition-all shadow-sm">Cancel</button>
+</div>
+</div>
+<!-- Session Card 2 -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl p-md shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="flex gap-md items-center">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-tertiary-fixed">
+<img alt="Trainer" class="w-full h-full object-cover" data-alt="Dynamic portrait of a female fitness coach in a sleek, minimalist gym environment. She has a motivating expression and is wearing high-performance athletic apparel. The lighting is crisp and natural, emphasizing a bright, healthy, and premium atmosphere that inspires progress and discipline." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWnRL3H9kGmE1suZ4Eq6BPVfnpWP-08NJDd6caCGNQDpTGkFM_MaEUSgrhVo4Dt0mW0f8MoxRqEQoXBSC1VlP9HoSzTDJgbtJtTtCsZNFK4LmV_fsCih04ZJ79AjrllgtUgbtCEgZ3JklcDQ2gxOefA2PcsfqsxEqVcZkytGT344szAPvNZ6i9qUCbCwluJclZ-N_qt7eTC0EJNjHnqlgkZliGIC8SFf_lIXnpxvDg9UBVnokqJ-fiJtd1qlqKQ6XeqqoQEuYd0w"/>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface">Trainer Sarah Jenkins</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">HIIT &amp; Endurance</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-full">Upcoming</span>
+</div>
+<div class="flex items-center gap-xl bg-surface-container-low p-sm rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<span class="font-body-md text-body-md text-on-surface">Oct 3, 2024</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+<span class="font-body-md text-body-md text-on-surface">08:30 AM - 09:30 AM</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-3 border border-primary text-primary font-label-md text-label-md rounded-lg active:scale-95 transition-all">Reschedule</button>
+<button class="flex-1 py-3 bg-primary text-on-primary font-label-md text-label-md rounded-lg active:scale-95 transition-all shadow-sm">Cancel</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Completed Sessions -->
+<section class="mt-xl mb-xl">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-md">Completed Sessions</h3>
+<div class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant">
+<tr>
+<th class="px-md py-sm font-label-md text-label-md">Date</th>
+<th class="px-md py-sm font-label-md text-label-md">Trainer</th>
+<th class="px-md py-sm font-label-md text-label-md">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md font-body-md text-body-md text-on-surface">Sept 28, 2024</td>
+<td class="px-md py-md font-body-md text-body-md text-on-surface">Alex Rivera</td>
+<td class="px-md py-md">
+<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-full">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md font-body-md text-body-md text-on-surface">Sept 25, 2024</td>
+<td class="px-md py-md font-body-md text-body-md text-on-surface">Sarah Jenkins</td>
+<td class="px-md py-md">
+<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-full">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md font-body-md text-body-md text-on-surface">Sept 22, 2024</td>
+<td class="px-md py-md font-body-md text-body-md text-on-surface">Alex Rivera</td>
+<td class="px-md py-md">
+<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-full">Completed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-xs bg-surface-container-lowest dark:bg-inverse-surface shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary dark:text-on-primary rounded-full px-5 py-1 transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for calendar days
+        document.querySelectorAll('.grid > div').forEach(day => {
+            day.addEventListener('click', function() {
+                document.querySelectorAll('.grid span').forEach(s => {
+                    if(!s.classList.contains('text-on-surface-variant')) {
+                        s.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+                        s.classList.add('text-on-surface-variant');
+                    }
+                });
+                const span = this.querySelector('span');
+                if (span) {
+                    span.classList.remove('text-on-surface-variant');
+                    span.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+                }
+            });
+        });
+    </script>
+</body></html>

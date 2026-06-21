@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMate - Membership Packages</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error": "#ba1a1a",
+                "inverse-primary": "#b4c5ff",
+                "primary-fixed": "#dbe1ff",
+                "on-secondary-fixed-variant": "#005321",
+                "surface-dim": "#d8dadc",
+                "on-surface": "#191c1e",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#4ae176",
+                "inverse-on-surface": "#eff1f3",
+                "on-primary-fixed-variant": "#003ea8",
+                "on-primary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "on-surface-variant": "#434655",
+                "tertiary-fixed": "#ffdbca",
+                "surface-variant": "#e0e3e5",
+                "surface-bright": "#f7f9fb",
+                "surface": "#f7f9fb",
+                "on-secondary": "#ffffff",
+                "on-tertiary-fixed-variant": "#783200",
+                "surface-container-lowest": "#ffffff",
+                "primary-container": "#2563eb",
+                "tertiary-container": "#b54e00",
+                "inverse-surface": "#2d3133",
+                "surface-container-high": "#e6e8ea",
+                "primary": "#004ac6",
+                "on-primary-container": "#eeefff",
+                "tertiary": "#8e3c00",
+                "on-error-container": "#93000a",
+                "surface-tint": "#0053db",
+                "on-primary-fixed": "#00174b",
+                "tertiary-fixed-dim": "#ffb690",
+                "on-tertiary-fixed": "#341100",
+                "surface-container-low": "#f2f4f6",
+                "on-background": "#191c1e",
+                "outline": "#737686",
+                "on-secondary-fixed": "#002109",
+                "surface-container": "#eceef0",
+                "secondary-fixed": "#6bff8f",
+                "background": "#f7f9fb",
+                "on-secondary-container": "#007432",
+                "surface-container-highest": "#e0e3e5",
+                "outline-variant": "#c3c6d7",
+                "on-tertiary-container": "#ffece5",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#b4c5ff",
+                "secondary-container": "#6bff8f",
+                "secondary": "#006e2f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "base": "8px",
+                "xs": "4px",
+                "gutter": "16px",
+                "sm": "8px",
+                "lg": "24px",
+                "xl": "32px",
+                "md": "16px",
+                "container-margin": "24px"
+            },
+            "fontFamily": {
+                "label-md": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "body-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "display-lg": ["Inter"],
+                "headline-lg": ["Inter"],
+                "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .modal-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s linear;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 w-full bg-surface shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden cursor-pointer active:opacity-70">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a fitness enthusiast with athletic build, set against a blurred gym background. The lighting is soft and directional, highlighting facial features. The overall style is clean and high-resolution, matching a premium gym management application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuBBUYube3TWrIzUiU1FfKP8rr-AmeQF36drHjigYmINmdQuFAsxe1JmAsJH9E43PR_rpUT7-oBMvhS_sCjfVKXjRBSzzzgEutD0TA64FIEz-fyO-03QWdRmNQtrAbp1I_wnceURNVDUt5bM-HaT52MBlU8fydQave5yHugHz2wP0tljV9DdMM_RUCtzdjJ5_LCWtHpW68tiCksfysJQESaO9ltS81NeN6l5-cPKKJ-iF7o9-IgRhxRmVhZmyuC2aGe3Gd8HdC8g"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Membership Packages</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-28 px-gutter max-w-5xl mx-auto">
+<!-- Search & Filter Section -->
+<section class="mb-lg">
+<div class="relative w-full mb-md">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full h-12 pl-11 pr-md bg-surface-container-low border border-outline-variant rounded-xl focus:outline-none focus:border-primary transition-all text-body-md font-body-md" placeholder="Search plans..." type="text"/>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-xs custom-scrollbar">
+<button class="px-md py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md whitespace-nowrap shadow-sm">Monthly</button>
+<button class="px-md py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-highest transition-colors">Quarterly</button>
+<button class="px-md py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-highest transition-colors">Yearly</button>
+<button class="px-md py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px] align-middle mr-xs" data-icon="tune">tune</span> Filters
+                </button>
+</div>
+</section>
+<!-- Package Cards (Bento/Vertical Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Package 1: Basic -->
+<div class="group relative bg-surface-container-lowest rounded-[20px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img alt="Basic Membership Background" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sleek, modern gym interior featuring rows of weightlifting racks and cardio equipment. The lighting is cinematic with deep shadows and bright highlights, creating a focused and intense workout environment. High-end equipment is visible in a spacious, professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsT9PFZB3wMJuitUVoP40yA1E2jl-q1ljG2er40IGY_7n3-XNpENoVAb1iCuhll6pfdfvuw71G9ee6wZKqzrHFtv6o83thdgpHbd7QY1rUigP4Id-jSiPsECc-NCRSMvEr6b1FlSbEOWzSLwzYRV2KK9lc85ZKCSy31mX4AgafN5xozt5MS24Iyf-bTPhtvZ-AsNNGUIIIurYQbHcEoUL97Df9bdi6BuW88AjsB8ir4eNEMqyD-YunWLhUcu4HvunRtZqGX4tPfw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+<div class="p-lg flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-title-lg text-on-surface">Starter Core</h3>
+<span class="text-primary font-bold text-headline-lg-mobile">$29<span class="text-label-md font-label-md text-outline">/mo</span></span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-md">Perfect for those starting their fitness journey with essential access.</p>
+<ul class="space-y-sm mb-xl">
+<li class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span> Standard Equipment
+                        </li>
+<li class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span> Locker Room Access
+                        </li>
+<li class="flex items-center gap-sm text-body-md font-body-md text-outline">
+<span class="material-symbols-outlined text-[20px]" data-icon="cancel">cancel</span> No Personal Training
+                        </li>
+</ul>
+<button class="mt-auto w-full h-12 bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all rounded-xl font-label-md text-label-md text-on-surface-variant" onclick="toggleModal('starter-modal')">View Details</button>
+</div>
+</div>
+<!-- Package 2: Pro (Featured) -->
+<div class="group relative bg-surface-container-lowest rounded-[20px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border-2 border-primary overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300 transform md:-translate-y-2 scale-105 z-10">
+<div class="absolute top-md right-md bg-primary text-on-primary px-md py-1 rounded-full text-label-md font-label-md z-20">MOST POPULAR</div>
+<div class="relative h-48 overflow-hidden">
+<img alt="Pro Membership Background" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-intensity interval training zone with kettlebells, battle ropes, and vibrant neon lighting strips. The atmosphere is energetic and vibrant, with a focus on advanced performance training. The style is modern, energetic, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWlks0dDnEosjD3lWDzIYWmMARVXK5BlUxITDStqL-pWrTSJxDTI_u4EXO4oGGEoSsxeM8oaDRXVXxbrdgeBpXG_16TaCQo2iaQHOq332pa6Ly2N2u4G0Zg03Q2-GpLG__8jYbjI4jSQZ36m8IXb-DN7seJG8BGbJMR7MhMiwkCK-tQeVsSi2jcTPaRJjheS9JdFK60-x3MAK1yRYYsTYqn_fX9tDGxgpgcwUukGwj7DI2l2CC-rSFtnvy9Djt-cSPsQ_k39tIvA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+<div class="p-lg flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-title-lg text-on-surface">Pro Fitness</h3>
+<span class="text-primary font-bold text-headline-lg-mobile">$49<span class="text-label-md font-label-md text-outline">/mo</span></span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-md">Our most versatile plan for serious athletes and routine grinders.</p>
+<ul class="space-y-sm mb-xl">
+<li class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span> 24/7 Premium Access
+                        </li>
+<li class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span> All Yoga &amp; HIIT Classes
+                        </li>
+<li class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span> 1 Monthly Trainer Session
+                        </li>
+</ul>
+<button class="mt-auto w-full h-12 bg-primary text-on-primary hover:bg-primary-container transition-all rounded-xl font-label-md text-label-md shadow-lg shadow-primary/20" onclick="toggleModal('pro-modal')">View Details</button>
+</div>
+</div>
+<!-- Package 3: Elite -->
+<div class="group relative bg-surface-container-lowest rounded-[20px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img alt="Elite Membership Background" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxury wellness club setting with wooden accents, ambient warm lighting, and a state-of-the-art spa area. The scene includes high-end recovery equipment like infrared saunas and massage chairs. The mood is tranquil, exclusive, and high-premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE5UiqRHHxLRJCd31LP9FEcTdz153h8CQEwriX-jmIuew_OiR0TVMqfmhuhe84XXAJ5HFsFxIHpxxL_ToO96-q3oqNbDw_dnz2Vr8ccuOJxMxFj47nENr7xzDXdk46CfVwhdcJQjJmXRVm4zckVwhmUQ31mgYEnpuHFLw2tEqe2JxiOnt5Pvu4AK0aM5Cwih8Z5yFK5C_xC_XnMXVKlRsYvU5geZ2R7eMcH7fUk1UW64TIMh5bNZHqZoCppOKJgXw9bmvQ0IZL0A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+<div class="p-lg flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-title-lg text-title-lg text-on-surface">Elite Recovery</h3>
+<span class="text-primary font-bold text-headline-lg-mobile">$89<span class="text-label-md font-label-md text-outline">/mo</span></span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-md">The ultimate luxury experience including spa and recovery perks.</p>
+<ul class="space-y-sm mb-xl">
+<li class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span> Spa &amp; Sauna Unlimited
+                        </li>
+<li class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span> Weekly 1:1 Personal Trainer
+                        </li>
+<li class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span> Guest Passes Included
+                        </li>
+</ul>
+<button class="mt-auto w-full h-12 bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all rounded-xl font-label-md text-label-md text-on-surface-variant" onclick="toggleModal('elite-modal')">View Details</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Modal Overlay (Generic Mockup) -->
+<div class="fixed inset-0 z-[100] pointer-events-none opacity-0 flex items-end justify-center px-gutter transition-all duration-300" id="pro-modal">
+<div class="absolute inset-0 bg-on-background/40 backdrop-blur-sm cursor-pointer" onclick="toggleModal('pro-modal')"></div>
+<div class="relative w-full max-w-lg bg-surface-container-lowest rounded-t-[32px] p-lg shadow-2xl modal-transition translate-y-full pointer-events-auto">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-lg"></div>
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Pro Fitness Details</h2>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high" onclick="toggleModal('pro-modal')">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="space-y-md mb-xl">
+<p class="text-body-lg font-body-lg text-on-surface-variant leading-relaxed">
+                    Elevate your training with our most balanced package. Designed for consistent athletes who need 24/7 access and variety in their routine.
+                </p>
+<div class="bg-surface-container-low p-md rounded-2xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Recommended for you</p>
+<p class="text-body-md font-body-md text-on-surface-variant">Based on your activity last month.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="p-sm bg-surface-container-low rounded-xl text-center">
+<p class="font-label-md text-label-md text-outline">Commitment</p>
+<p class="font-title-lg text-title-lg text-on-surface">No Contract</p>
+</div>
+<div class="p-sm bg-surface-container-low rounded-xl text-center">
+<p class="font-label-md text-label-md text-outline">Guest Policy</p>
+<p class="font-title-lg text-title-lg text-on-surface">1 / month</p>
+</div>
+</div>
+</div>
+<button class="w-full h-14 bg-primary text-on-primary rounded-2xl font-title-lg text-title-lg shadow-lg active:scale-[0.98] transition-transform">
+                Purchase Now — $49/mo
+            </button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-xs bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-label-md text-label-md">Progress</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            const content = modal.querySelector('.modal-transition');
+            
+            if (modal.classList.contains('opacity-0')) {
+                // Open
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.classList.add('opacity-100', 'pointer-events-auto');
+                setTimeout(() => {
+                    content.classList.remove('translate-y-full');
+                    content.classList.add('translate-y-0');
+                }, 10);
+            } else {
+                // Close
+                content.classList.remove('translate-y-0');
+                content.classList.add('translate-y-full');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-100', 'pointer-events-auto');
+                    modal.classList.add('opacity-0', 'pointer-events-none');
+                }, 300);
+            }
+        }
+
+        // Search highlight micro-interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

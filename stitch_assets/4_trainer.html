@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMate - Book a Trainer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "on-secondary-fixed-variant": "#005321",
+                    "surface-dim": "#d8dadc",
+                    "on-surface": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#4ae176",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#434655",
+                    "tertiary-fixed": "#ffdbca",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#783200",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#2563eb",
+                    "tertiary-container": "#b54e00",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-high": "#e6e8ea",
+                    "primary": "#004ac6",
+                    "on-primary-container": "#eeefff",
+                    "tertiary": "#8e3c00",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#0053db",
+                    "on-primary-fixed": "#00174b",
+                    "tertiary-fixed-dim": "#ffb690",
+                    "on-tertiary-fixed": "#341100",
+                    "surface-container-low": "#f2f4f6",
+                    "on-background": "#191c1e",
+                    "outline": "#737686",
+                    "on-secondary-fixed": "#002109",
+                    "surface-container": "#eceef0",
+                    "secondary-fixed": "#6bff8f",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#007432",
+                    "surface-container-highest": "#e0e3e5",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary-container": "#ffece5",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "secondary-container": "#6bff8f",
+                    "secondary": "#006e2f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .bottom-sheet {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bottom-sheet.hidden-state {
+            transform: translateY(100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-gutter h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary cursor-pointer active:opacity-70">arrow_back</span>
+<h1 class="font-title-lg text-title-lg text-primary">Book a Trainer</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-70">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp_Vv05jqRWPZSAHR0tqcVVi4ThJ1TgsJ8wZ0x_WKr-YiQbzC_sz2xq8lPA4Vf9z4bU8e1AafXA-KiN5W56LF224XEazgk3V8T0WG9d76llWlWDlLkRSREdHg4MfyUk6lDhaeJd76b6JJn4lmAYO1-D1HE4hPSIRaK2mDE40tSEP-IlWCL13CEtOIdTwY2_-AkS0335VzxVNXFmXEltJxmlQO7WKWIIlqsLhdfbMsf39xDIK9GC-oelzz9haGhvQ9RpxkncnLqPQ"/>
+</div>
+</div>
+</header>
+<main class="mt-16 px-gutter pt-6 max-w-4xl mx-auto">
+<!-- Search & Filters -->
+<section class="space-y-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-12 pl-12 pr-4 rounded-xl border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-outline" placeholder="Search trainer names..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar -mx-gutter px-gutter pb-2">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md whitespace-nowrap">All Coaches</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors">Weight Loss</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors">Muscle Gain</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors">Cardio</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors">Yoga</button>
+</div>
+</section>
+<!-- Trainer List -->
+<section class="mt-8 space-y-4 pb-20">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-4">Recommended Coaches</h2>
+<!-- Trainer Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-[20px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex items-center gap-4 group hover:shadow-lg transition-all duration-300">
+<div class="relative">
+<img class="w-20 h-20 rounded-xl object-cover" data-alt="A professional fitness coach with a warm smile, wearing sleek athletic apparel. The background is a clean, modern gym environment with soft, high-key lighting. The style is professional and high-performance, emphasizing trust and expertise with a vibrant, clean light-mode aesthetic using primary blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbFVA2jCdT47DB448oNmyqzbVJzja4FyE3BPamqzBF4H2KmW7Vbw98ScFw79suVHiNckolWq-ESKYp4BHyxZmdLH5E0fTxTKv27KuMif_imX8l02RarC2dzS9ElLrt73YAQF3I22uYI8ttMzapxp0RieL_Gc0LBYjcwaZ5-3FWHGr7OaWSO8VfrCzNh7-zeVWFr6l39TS3pxOpHCCLkrk43dX2FcvLccnK2fT0t1V8n251ZZCBnJJXYwYGJCQG_oqficoFo60YJA"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-secondary border-2 border-surface rounded-full" title="Online"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Sarah Miller</h3>
+<p class="text-on-surface-variant text-body-md font-body-md">Strength Coach</p>
+</div>
+<div class="flex items-center gap-1 bg-tertiary-fixed px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-tertiary-fixed">4.9</span>
+</div>
+</div>
+<div class="mt-3 flex justify-between items-center">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md">Available Today</span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-xl font-label-md text-label-md hover:bg-primary-container transition-colors active:scale-95 duration-200" onclick="toggleBottomSheet()">Book Session</button>
+</div>
+</div>
+</div>
+<!-- Trainer Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-[20px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex items-center gap-4 group hover:shadow-lg transition-all duration-300">
+<div class="relative">
+<img class="w-20 h-20 rounded-xl object-cover" data-alt="A male athletic trainer focused and ready, standing in a contemporary fitness studio. The lighting is bright and airy, reflecting a professional gym management aesthetic. The overall mood is disciplined and energetic, with a clean corporate reliability style and sharp geometry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhs-C-wel-4sTdnzRT6Vmv82PKSXK40WryULHYyZTjMbJHEtBlwWKMtT0VZS6EVpi_TWmeFGRws-xRJY1t0rwP-NLsmcs3K7SoHGxPAqrcjUA0HqZxxIBD0O__5zJGSZ6wkZl33v3MpDaXXml2INyOB0n95yowCHTCdh9ZWgOkrSTOaJ8AvdcqHeYpytGUeajgnwCKRc0vJkfEVX0pioq3yiAGha0-bh4mr8X0L2dSHbtA2Q3wehjn-Ng9DMjDG3F0TnEjAylu3w"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-secondary border-2 border-surface rounded-full" title="Online"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">David Chen</h3>
+<p class="text-on-surface-variant text-body-md font-body-md">HIIT Specialist</p>
+</div>
+<div class="flex items-center gap-1 bg-tertiary-fixed px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-tertiary-fixed">4.8</span>
+</div>
+</div>
+<div class="mt-3 flex justify-between items-center">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md">Next: 2 PM</span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-xl font-label-md text-label-md hover:bg-primary-container transition-colors active:scale-95 duration-200" onclick="toggleBottomSheet()">Book Session</button>
+</div>
+</div>
+</div>
+<!-- Trainer Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-[20px] shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex items-center gap-4 group hover:shadow-lg transition-all duration-300 opacity-80">
+<div class="relative grayscale">
+<img class="w-20 h-20 rounded-xl object-cover" data-alt="A serene female yoga instructor in a peaceful, sunlit studio with high ceilings. The palette is dominated by clean whites and soft grays with royal blue accents. The style is modern minimalist, creating an emotional response of clarity and progress." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuknZSYReU-ytA88wg0Unugu59_1ZbKrBF1nfk5eXGfyJLkQkF_o0WPwlAPXERrSl8jP-qagKQcVi5AeGqR15lLrqpltgsUOjVGptniHIWBlOkg1zsx8eSq7-xrj1qe7eb8QrUNpW3SZHXoY_reW1Po_yv6X3w0bgbOLVt8ZTabZl4Ez-xMqJs2iwbCGpXJL76FNSCRojMHPaeNLirIedtW6FIkRd8tPMPgRdlnWE0e0PQZRzOs7ZC9BUvg6AJohQG9b3t6Wl0KQ"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-outline border-2 border-surface rounded-full" title="Offline"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Elena Rodriguez</h3>
+<p class="text-on-surface-variant text-body-md font-body-md">Yoga & Mobility</p>
+</div>
+<div class="flex items-center gap-1 bg-tertiary-fixed px-2 py-0.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-tertiary-fixed">5.0</span>
+</div>
+</div>
+<div class="mt-3 flex justify-between items-center">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded-lg font-label-md text-label-md">Off-duty</span>
+<button class="bg-surface-container-high text-outline px-4 py-2 rounded-xl font-label-md text-label-md cursor-not-allowed">Book Session</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Booking Bottom Sheet -->
+<div class="fixed inset-0 bg-black/40 z-[60] hidden opacity-0 transition-opacity duration-300" id="bookingSheetBackdrop" onclick="toggleBottomSheet()"></div>
+<div class="fixed bottom-0 left-0 w-full z-[70] bg-surface-container-lowest rounded-t-[32px] shadow-2xl p-gutter bottom-sheet hidden-state max-h-[795px] overflow-y-auto" id="bookingSheet">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-6"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Select Date & Time</h2>
+<!-- Calendar Simple UI -->
+<div class="mb-8">
+<p class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-wider">November 2024</p>
+<div class="flex justify-between gap-2 overflow-x-auto hide-scrollbar">
+<div class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-primary text-on-primary min-w-[64px]">
+<span class="font-label-md text-label-md">Mon</span>
+<span class="font-title-lg text-title-lg">11</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-surface-container-high text-on-surface-variant min-w-[64px] hover:bg-surface-variant cursor-pointer">
+<span class="font-label-md text-label-md">Tue</span>
+<span class="font-title-lg text-title-lg">12</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-surface-container-high text-on-surface-variant min-w-[64px] hover:bg-surface-variant cursor-pointer">
+<span class="font-label-md text-label-md">Wed</span>
+<span class="font-title-lg text-title-lg">13</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-surface-container-high text-on-surface-variant min-w-[64px] hover:bg-surface-variant cursor-pointer">
+<span class="font-label-md text-label-md">Thu</span>
+<span class="font-title-lg text-title-lg">14</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-3 rounded-2xl bg-surface-container-high text-on-surface-variant min-w-[64px] hover:bg-surface-variant cursor-pointer">
+<span class="font-label-md text-label-md">Fri</span>
+<span class="font-title-lg text-title-lg">15</span>
+</div>
+</div>
+</div>
+<!-- Time Slots -->
+<div class="mb-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-wider">Available Slots</p>
+<div class="grid grid-cols-3 gap-3">
+<button class="py-3 px-2 rounded-xl border border-outline-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all">09:00 AM</button>
+<button class="py-3 px-2 rounded-xl bg-primary-fixed text-on-primary-fixed border border-primary font-label-md text-label-md">10:30 AM</button>
+<button class="py-3 px-2 rounded-xl border border-outline-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all">01:00 PM</button>
+<button class="py-3 px-2 rounded-xl border border-outline-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all">02:30 PM</button>
+<button class="py-3 px-2 rounded-xl border border-outline-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all">04:00 PM</button>
+<button class="py-3 px-2 rounded-xl border border-outline-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all">05:30 PM</button>
+</div>
+</div>
+<!-- Confirm CTA -->
+<button class="w-full bg-primary text-on-primary h-14 rounded-2xl font-title-lg text-title-lg hover:bg-primary-container transition-all active:scale-[0.98] shadow-lg" onclick="confirmBooking()">Confirm Booking</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-xs bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 cursor-pointer transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 cursor-pointer transition-all hover:bg-surface-container-high active:scale-95 duration-200">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 cursor-pointer transition-all hover:bg-surface-container-high active:scale-95 duration-200">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Progress</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 cursor-pointer transition-all hover:bg-surface-container-high active:scale-95 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        function toggleBottomSheet() {
+            const sheet = document.getElementById('bookingSheet');
+            const backdrop = document.getElementById('bookingSheetBackdrop');
+            
+            if (sheet.classList.contains('hidden-state')) {
+                sheet.classList.remove('hidden-state');
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.add('opacity-100'), 10);
+            } else {
+                sheet.classList.add('hidden-state');
+                backdrop.classList.remove('opacity-100');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        function confirmBooking() {
+            alert('Booking Confirmed! You will receive a notification shortly.');
+            toggleBottomSheet();
+        }
+    </script>
+</body></html>

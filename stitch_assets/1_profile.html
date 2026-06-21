@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMate - Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "on-secondary-fixed-variant": "#005321",
+                    "surface-dim": "#d8dadc",
+                    "on-surface": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#4ae176",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#434655",
+                    "tertiary-fixed": "#ffdbca",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "surface": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#783200",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#2563eb",
+                    "tertiary-container": "#b54e00",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-high": "#e6e8ea",
+                    "primary": "#004ac6",
+                    "on-primary-container": "#eeefff",
+                    "tertiary": "#8e3c00",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#0053db",
+                    "on-primary-fixed": "#00174b",
+                    "tertiary-fixed-dim": "#ffb690",
+                    "on-tertiary-fixed": "#341100",
+                    "surface-container-low": "#f2f4f6",
+                    "on-background": "#191c1e",
+                    "outline": "#737686",
+                    "on-secondary-fixed": "#002109",
+                    "surface-container": "#eceef0",
+                    "secondary-fixed": "#6bff8f",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#007432",
+                    "surface-container-highest": "#e0e3e5",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary-container": "#ffece5",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "secondary-container": "#6bff8f",
+                    "secondary": "#006e2f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .profile-card-shadow {
+            shadow-[0px_4px_20px_rgba(0,0,0,0.05)];
+        }
+        .logout-modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface z-50 shadow-sm flex justify-between items-center px-gutter h-16 border-b border-outline-variant">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">GymMate</h1>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-70" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile Photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuokQ1IKl2O_LH12-zibnEIlizJZouOj-mULJ8wWbmd9vJ41fbowYMRAOsHgDP-TQJtgKZI_eCECSam9DLr_agR1Cme7l10r2MWIjP2_8EkiXek8TGxwXLdtvqKsU8fjlf1PoZFCWOwp8N92yyUYmjR9sWjnQjz94RojFN25QCQYX3GjvZdnvcVvXUrHqMf6diPTaDBDmD4b-g7huWkY6oO3etJCQSWNkEhmLYxpOEyC0eLG4ok_XO8Smv05qx9iej9LQxgJkI6g"/>
+</div>
+</div>
+</header>
+<main class="pt-20 px-gutter max-w-4xl mx-auto space-y-lg">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center py-lg text-center">
+<div class="relative mb-md">
+<div class="w-24 h-24 rounded-full border-4 border-primary p-1 bg-surface-container-lowest">
+<img alt="John Doe Profile" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByj739GVetZloGtmKHsnp9WdmJceKzi4-1OwcqNPnRs3mV0lOGgaxF1-WAGKpoMNTeeRAASbB2i804Ghpm0gm7t5U9guzIIHKpx-jvnK3-xJMxWxkBC6qpH44Bj0e0AgTAUu6LVqCCYJLoYKa4XHMess5LIejBh65-DAc2Ozr-glyVycQ04kFK5XuFHNC5u4Z_PJoKtoe8rnb38Pg8QNbzeQktqMu1irNSnSb1xKz1aDtsvSAUgSL4Ys6XiHLJI7t46IVBuGPUag"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary text-on-secondary rounded-full p-1.5 border-2 border-surface">
+<span class="material-symbols-outlined text-[16px] block" data-icon="edit">edit</span>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">John Doe</h2>
+<div class="mt-2 inline-flex items-center px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Gold Member</span>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Contact Info Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant">
+<div class="flex items-center gap-3 mb-md">
+<span class="material-symbols-outlined text-primary" data-icon="contact_page">contact_page</span>
+<h3 class="font-title-lg text-title-lg">Contact Info</h3>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Email</span>
+<span class="font-body-lg text-body-lg text-on-surface">john.doe@example.com</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Phone</span>
+<span class="font-body-lg text-body-lg text-on-surface">+1 (555) 000-1234</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Gender</span>
+<span class="font-body-lg text-body-lg text-on-surface">Male</span>
+</div>
+</div>
+</div>
+<!-- Membership Info Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant">
+<div class="flex items-center gap-3 mb-md">
+<span class="material-symbols-outlined text-primary" data-icon="card_membership">card_membership</span>
+<h3 class="font-title-lg text-title-lg">Membership Info</h3>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Current Package</span>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Pro Fitness</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Expiry Date</span>
+<span class="font-body-lg text-body-lg text-on-surface">Oct 24, 2024</span>
+</div>
+<button class="w-full mt-2 py-3 rounded-xl border border-primary text-primary font-title-lg hover:bg-primary-fixed transition-colors">
+                        Renew Membership
+                    </button>
+</div>
+</div>
+</div>
+<!-- Menu List Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant overflow-hidden mb-8">
+<div class="flex flex-col">
+<button class="flex items-center justify-between p-md hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person_edit">person_edit</span>
+<span class="font-body-lg text-body-lg">Edit Profile</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="mx-md border-t border-outline-variant"></div>
+<button class="flex items-center justify-between p-md hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications_active">notifications_active</span>
+<span class="font-body-lg text-body-lg">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="mx-md border-t border-outline-variant"></div>
+<button class="flex items-center justify-between p-md hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="privacy_tip">privacy_tip</span>
+<span class="font-body-lg text-body-lg">Privacy Policy</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="mx-md border-t border-outline-variant"></div>
+<button class="flex items-center justify-between p-md hover:bg-surface-container-high transition-colors text-left">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+<span class="font-body-lg text-body-lg">Settings</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="mx-md border-t border-outline-variant"></div>
+<button class="flex items-center justify-between p-md hover:bg-error-container transition-colors text-left group" id="logoutBtn">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-error" data-icon="logout">logout</span>
+<span class="font-body-lg text-body-lg text-error font-semibold">Logout</span>
+</div>
+<span class="material-symbols-outlined text-error" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Logout Confirmation Dialog (Hidden by Default) -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center logout-modal-backdrop hidden transition-all duration-300" id="logoutModal">
+<div class="bg-surface-container-lowest w-[90%] max-w-[400px] p-lg rounded-2xl shadow-2xl border border-outline-variant scale-95 opacity-0 transition-all duration-300 modal-content">
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-error-container rounded-full flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-error text-[32px]" data-icon="logout">logout</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-sm">Confirm Logout</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl">Are you sure you want to log out of your GymMate account? You will need to sign in again to access your workout schedules and progress.</p>
+<div class="flex flex-col w-full gap-3">
+<button class="w-full h-12 bg-error text-on-error rounded-xl font-title-lg active:scale-95 transition-transform" id="confirmLogout">
+                        Yes, Log Out
+                    </button>
+<button class="w-full h-12 bg-surface-container text-on-surface rounded-xl font-title-lg active:scale-95 transition-transform" id="cancelLogout">
+                        Cancel
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-xs bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Progress</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logoutModal = document.getElementById('logoutModal');
+        const cancelLogout = document.getElementById('cancelLogout');
+        const confirmLogout = document.getElementById('confirmLogout');
+        const modalContent = logoutModal.querySelector('.modal-content');
+
+        logoutBtn.addEventListener('click', () => {
+            logoutModal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        });
+
+        const closeModal = () => {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                logoutModal.classList.add('hidden');
+            }, 300);
+        };
+
+        cancelLogout.addEventListener('click', closeModal);
+        logoutModal.addEventListener('click', (e) => {
+            if (e.target === logoutModal) closeModal();
+        });
+
+        confirmLogout.addEventListener('click', () => {
+            alert('Logging out...');
+            closeModal();
+        });
+    </script>
+</body></html>

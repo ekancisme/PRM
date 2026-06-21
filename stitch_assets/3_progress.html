@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMate - Progress Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-gradient {
+            background: linear-gradient(135deg, #004ac6 0%, #2563eb 100%);
+        }
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#b4c5ff",
+                      "primary-fixed": "#dbe1ff",
+                      "on-secondary-fixed-variant": "#005321",
+                      "surface-dim": "#d8dadc",
+                      "on-surface": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#4ae176",
+                      "inverse-on-surface": "#eff1f3",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed": "#ffdbca",
+                      "surface-variant": "#e0e3e5",
+                      "surface-bright": "#f7f9fb",
+                      "surface": "#f7f9fb",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#783200",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#2563eb",
+                      "tertiary-container": "#b54e00",
+                      "inverse-surface": "#2d3133",
+                      "surface-container-high": "#e6e8ea",
+                      "primary": "#004ac6",
+                      "on-primary-container": "#eeefff",
+                      "tertiary": "#8e3c00",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#0053db",
+                      "on-primary-fixed": "#00174b",
+                      "tertiary-fixed-dim": "#ffb690",
+                      "on-tertiary-fixed": "#341100",
+                      "surface-container-low": "#f2f4f6",
+                      "on-background": "#191c1e",
+                      "outline": "#737686",
+                      "on-secondary-fixed": "#002109",
+                      "surface-container": "#eceef0",
+                      "secondary-fixed": "#6bff8f",
+                      "background": "#f7f9fb",
+                      "on-secondary-container": "#007432",
+                      "surface-container-highest": "#e0e3e5",
+                      "outline-variant": "#c3c6d7",
+                      "on-tertiary-container": "#ffece5",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "secondary-container": "#6bff8f",
+                      "secondary": "#006e2f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "xs": "4px",
+                      "gutter": "16px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "container-margin": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "title-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional fitness athlete with a friendly expression. The lighting is bright and natural, reflecting a clean gym environment in the blurred background. The style is modern and high-resolution, following a minimalist corporate aesthetic with soft shadows and high-key tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASPbzKyWVpED8NcYJaU625rKaOs6dTPdmysgEbD9RYd_-IdwOCVr18Y9X1qX7UJd_3I7L5Bg9cXXOfCpBHpVaLor8ikYXJxPdZEDoyqq-d8J1xo8fJOAOIsafASm0RJRR8MXcEhZ7cEa1A2IzJlxc4D3rJUHmTNenXU1FpsEPeo1LaSWdjZNi34AqHng1ey4Uc0ltR5jpJ-aSz2qnz8YgXvbcd3X5Z-VVhc_Mn5zbJUTVyMHtu7wEb9jeGDUD_9zPhC1oPnhu_RA"/>
+</div>
+<h1 class="font-title-lg text-title-lg text-primary">My Progress</h1>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-70 p-2 rounded-full hover:bg-surface-container-high transition-colors" data-icon="notifications">
+            notifications
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-gutter max-w-5xl mx-auto space-y-lg">
+<!-- Bento Summary Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Current Weight -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex flex-col justify-between border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Current Weight</span>
+<span class="material-symbols-outlined text-primary" data-icon="weight">weight</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">78.5</span>
+<span class="font-title-lg text-title-lg text-on-surface-variant">kg</span>
+</div>
+<div class="flex items-center gap-1 mt-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_down">trending_down</span>
+<span class="font-label-md text-label-md">-1.2kg this month</span>
+</div>
+</div>
+</div>
+<!-- BMI -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex flex-col justify-between border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">BMI</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="body_fat">body_fat</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">23.4</span>
+</div>
+<div class="mt-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-[10px] uppercase">Normal Range</span>
+</div>
+</div>
+</div>
+<!-- Body Fat -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] flex flex-col justify-between border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Body Fat %</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="monitoring">monitoring</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">16.2</span>
+<span class="font-title-lg text-title-lg text-on-surface-variant">%</span>
+</div>
+<div class="flex items-center gap-1 mt-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_down">trending_down</span>
+<span class="font-label-md text-label-md">-0.8% since Jan</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Weight Progress Chart -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant">
+<h3 class="font-title-lg text-title-lg mb-gutter flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="show_chart">show_chart</span>
+                    Weight History
+                </h3>
+<div class="chart-container flex items-end justify-between px-2 pt-8">
+<!-- Fake Line Chart Visualization -->
+<div class="w-full h-full relative border-l border-b border-outline-variant/30 flex items-end">
+<svg class="w-full h-full absolute top-0 left-0 overflow-visible" preserveaspectratio="none" viewbox="0 0 400 150">
+<path d="M0,130 C50,120 100,100 150,110 S250,60 300,70 S400,40 400,40" fill="none" stroke="#004ac6" stroke-width="3"></path>
+<circle cx="0" cy="130" fill="#004ac6" r="4"></circle>
+<circle cx="150" cy="110" fill="#004ac6" r="4"></circle>
+<circle cx="300" cy="70" fill="#004ac6" r="4"></circle>
+<circle cx="400" cy="40" fill="#004ac6" r="4"></circle>
+</svg>
+<div class="absolute bottom-[-24px] left-0 w-full flex justify-between text-label-md font-label-md text-on-surface-variant">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Bar Chart -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-outline-variant">
+<div class="flex justify-between items-center mb-gutter">
+<h3 class="font-title-lg text-title-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="bar_chart">bar_chart</span>
+                        Monthly Activity
+                    </h3>
+<span class="font-label-md text-label-md text-tertiary">Goal: 20 Days</span>
+</div>
+<div class="chart-container flex items-end justify-around gap-4 pt-4">
+<div class="w-8 bg-surface-container-high rounded-t-full h-[60%] transition-all hover:bg-tertiary"></div>
+<div class="w-8 bg-surface-container-high rounded-t-full h-[85%] transition-all hover:bg-tertiary"></div>
+<div class="w-8 bg-tertiary-container rounded-t-full h-[100%] transition-all hover:bg-tertiary"></div>
+<div class="w-8 bg-surface-container-high rounded-t-full h-[70%] transition-all hover:bg-tertiary"></div>
+<div class="w-8 bg-surface-container-high rounded-t-full h-[40%] transition-all hover:bg-tertiary"></div>
+<div class="w-8 bg-surface-container-high rounded-t-full h-[90%] transition-all hover:bg-tertiary"></div>
+</div>
+<div class="flex justify-around mt-2 text-label-md font-label-md text-on-surface-variant">
+<span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span>
+</div>
+</div>
+</div>
+<!-- Achievements / Highlights -->
+<section class="bg-primary-container p-lg rounded-xl text-on-primary-container flex items-center gap-lg">
+<div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-4xl" data-icon="military_tech">military_tech</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg">Monthly Milestone!</h4>
+<p class="font-body-md text-body-md opacity-90">You have consistently hit your goals for 12 days straight. Keep up the great work!</p>
+</div>
+</section>
+</main>
+<!-- FAB: Add Progress -->
+<button class="fixed bottom-24 right-gutter w-14 h-14 bg-primary text-on-primary rounded-xl shadow-lg flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all z-40 group" onclick="toggleBottomSheet()">
+<span class="material-symbols-outlined text-3xl transition-transform group-hover:rotate-90" data-icon="add">add</span>
+</button>
+<!-- Bottom Sheet Form Overlay -->
+<div class="fixed inset-0 bg-on-background/40 z-[60] hidden backdrop-blur-sm transition-opacity opacity-0" id="bottomSheetOverlay" onclick="toggleBottomSheet()"></div>
+<!-- Bottom Sheet Content -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest rounded-t-3xl z-[70] translate-y-full transition-transform duration-300 ease-out p-lg pb-10 max-h-[751px] overflow-y-auto" id="bottomSheet">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-lg"></div>
+<header class="mb-gutter">
+<h2 class="font-headline-lg text-headline-lg-mobile text-on-surface">Log Progress</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter your measurements for today.</p>
+</header>
+<form class="space-y-gutter">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1 ml-1">Current Weight (kg)</label>
+<input class="w-full h-12 bg-surface rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary outline-none px-gutter transition-all font-body-lg text-body-lg" placeholder="00.0" step="0.1" type="number"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1 ml-1">BMI</label>
+<input class="w-full h-12 bg-surface rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary outline-none px-gutter transition-all font-body-lg text-body-lg" placeholder="22.0" step="0.1" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1 ml-1">Body Fat %</label>
+<input class="w-full h-12 bg-surface rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary outline-none px-gutter transition-all font-body-lg text-body-lg" placeholder="15.0" step="0.1" type="number"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1 ml-1">Notes</label>
+<textarea class="w-full bg-surface rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary outline-none px-gutter py-2 transition-all font-body-lg text-body-lg resize-none" placeholder="How do you feel today?" rows="3"></textarea>
+</div>
+<div class="pt-4 flex gap-md">
+<button class="flex-1 h-12 rounded-xl border border-primary text-primary font-title-lg text-title-lg hover:bg-primary-fixed transition-colors" onclick="toggleBottomSheet()" type="button">Cancel</button>
+<button class="flex-2 flex-[2] h-12 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg hover:brightness-110 active:scale-95 transition-all" type="submit">Save Progress</button>
+</div>
+</form>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-xs bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function toggleBottomSheet() {
+            const sheet = document.getElementById('bottomSheet');
+            const overlay = document.getElementById('bottomSheetOverlay');
+            
+            if (sheet.classList.contains('translate-y-full')) {
+                sheet.classList.remove('translate-y-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                sheet.classList.add('translate-y-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('bottomSheet').classList.contains('translate-y-full')) {
+                toggleBottomSheet();
+            }
+        });
+    </script>
+</body></html>
